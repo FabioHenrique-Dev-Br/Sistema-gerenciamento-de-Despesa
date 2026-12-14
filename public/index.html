@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinFlow • Controle Financeiro Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Notificação Flutuante (Toast) -->
+  <div id="alerta" class="toast hidden" role="alert"></div>
+
+  <!-- ================= TELA DE AUTENTICAÇÃO ================= -->
+  <section id="auth-section" class="auth-layout">
+    <!-- Lado Esquerdo: Apresentação Visual -->
+    <div class="auth-hero">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>FinFlow Personal</span>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Domine suas finanças mês a mês com clareza.</h1>
+        <p>
+          Registre proventos, acompanhe despesas por categoria e visualize seu saldo real em tempo real com segurança JWT.
+        </p>
+
+        <div class="hero-preview-card">
+          <div class="preview-header">
+            <span>Resumo de Dezembro</span>
+            <span class="pill-positive">+18,4%</span>
+          </div>
+          <div class="preview-balance">R$ 2.450,00</div>
+          <div class="preview-bars">
+            <div class="bar-item">
+              <span>Proventos</span>
+              <div class="bar-track"><div class="bar-fill green" style="width: 82%"></div></div>
+            </div>
+            <div class="bar-item">
+              <span>Despesas</span>
+              <div class="bar-track"><div class="bar-fill red" style="width: 46%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="hero-footer">
+        Autenticação criptografada • Dados isolados por usuário
+      </footer>
+    </div>
+
+    <!-- Lado Direito: Formulários com Abas -->
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login" class="auth-tab active" data-target="form-login">Entrar</button>
+          <button type="button" id="tab-cadastro" class="auth-tab" data-target="form-cadastro">Criar Conta</button>
+        </div>
+
+        <!-- Formulário Login -->
+        <form id="form-login" class="auth-form">
+          <div class="form-header">
+            <h2>Bem-vindo de volta</h2>
+            <p>Insira suas credenciais para acessar seu painel financeiro.</p>
+          </div>
+
+          <div class="field">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" required placeholder="nome@exemplo.com" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" required placeholder="••••••••" autocomplete="current-password" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <span>Acessar Painel</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Formulário Cadastro -->
+        <form id="form-cadastro" class="auth-form hidden">
+          <div class="form-header">
+            <h2>Crie sua conta</h2>
+            <p>Comece a organizar seus ganhos e gastos em segundos.</p>
+          </div>
+
+          <div class="field">
+            <label for="cad-nome">Nome completo</label>
+            <input type="text" id="cad-nome" required placeholder="Ex: Fábio Henrique" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="cad-email">E-mail</label>
+            <input type="email" id="cad-email" required placeholder="nome@exemplo.com" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="cad-senha">Senha <small>(mínimo 6 caracteres)</small></label>
+            <input type="password" id="cad-senha" required minlength="6" placeholder="Crie uma senha forte" autocomplete="new-password" />
+          </div>
+
+          <button type="submit" class="btn btn-emerald btn-full">
+            <span>Finalizar Cadastro</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAINEL PRINCIPAL (DASHBOARD) ================= -->
+  <section id="dashboard-section" class="dashboard-wrapper hidden">
+    <!-- Barra Superior -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="brand-logo">
+          <div class="logo-icon">F</div>
+          <div>
+            <span class="logo-title">FinFlow</span>
+            <span class="logo-sub">Gestão Mensal</span>
+          </div>
+        </div>
+
+        <div class="user-controls">
+          <div class="user-chip">
+            <div id="user-avatar" class="avatar">U</div>
+            <span id="user-greeting">Usuário</span>
+          </div>
+          <button id="btn-logout" class="btn btn-ghost" title="Encerrar sessão">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Sair</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container dashboard-main">
+      <!-- Cards de Resumo Financeiro -->
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-income">
+          <div class="kpi-top">
+            <span>Total de Proventos</span>
+            <div class="kpi-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </div>
+          </div>
+          <strong id="resumo-proventos">R$ 0,00</strong>
+          <small>Salários, bolsas e serviços</small>
+        </article>
+
+        <article class="kpi-card kpi-expense">
+          <div class="kpi-top">
+            <span>Total de Despesas</span>
+            <div class="kpi-icon red">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </div>
+          </div>
+          <strong id="resumo-despesas">R$ 0,00</strong>
+          <small>Contas, alimentação e transporte</small>
+        </article>
+
+        <article class="kpi-card kpi-balance">
+          <div class="kpi-top">
+            <span>Saldo Líquido</span>
+            <div class="kpi-icon indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+          </div>
+          <strong id="resumo-saldo">R$ 0,00</strong>
+          <small id="resumo-contador">0 lançamentos no período</small>
+        </article>
+      </div>
+
+      <!-- Grade Principal: Formulário à Esquerda + Tabela/Filtros à Direita -->
+      <div class="content-grid">
+        <!-- Formulário de Novo/Editar Lançamento -->
+        <aside class="panel-card form-card">
+          <div class="panel-header">
+            <h2 id="form-titulo">Novo Lançamento</h2>
+            <span class="panel-badge">Registro</span>
+          </div>
+
+          <form id="form-lancamento" class="stack-form">
+            <input type="hidden" id="lancamento-id" />
+
+            <div class="field">
+              <label for="lancamento-tipo">Tipo de Movimentação</label>
+              <select id="lancamento-tipo" required>
+                <option value="despesa">Despesa (Saída)</option>
+                <option value="provento">Provento (Entrada)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="lancamento-descricao">Descrição</label>
+              <input type="text" id="lancamento-descricao" required placeholder="Ex: Bolsa Estágio, Supermercado" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="lancamento-valor">Valor (R$)</label>
+                <input type="number" id="lancamento-valor" step="0.01" min="0.01" required placeholder="0,00" />
+              </div>
+
+              <div class="field">
+                <label for="lancamento-data">Data</label>
+                <input type="date" id="lancamento-data" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="lancamento-categoria">Categoria</label>
+              <input type="text" id="lancamento-categoria" required placeholder="Ex: Alimentação, Salário, Moradia" />
+            </div>
+
+            <div class="form-buttons">
+              <button type="submit" id="btn-salvar" class="btn btn-primary btn-full">Salvar Lançamento</button>
+              <button type="button" id="btn-cancelar-edicao" class="btn btn-ghost btn-full hidden">Cancelar Edição</button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Área de Filtros e Listagem -->
+        <div class="panel-card table-card">
+          <div class="panel-header">
+            <h2>Histórico de Lançamentos</h2>
+            <button id="btn-limpar-filtros" type="button" class="btn btn-sm btn-ghost">Limpar filtros</button>
+          </div>
+
+          <div class="filters-row">
+            <div class="field">
+              <label for="filtro-mes">Mês</label>
+              <input type="month" id="filtro-mes" />
+            </div>
+            <div class="field">
+              <label for="filtro-tipo">Tipo</label>
+              <select id="filtro-tipo">
+                <option value="">Todos os tipos</option>
+                <option value="provento">Somente Proventos</option>
+                <option value="despesa">Somente Despesas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filtro-categoria">Buscar categoria</label>
+              <input type="text" id="filtro-categoria" placeholder="Filtrar..." />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Tipo</th>
+                  <th class="text-right">Valor</th>
+                  <th class="text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-lancamentos"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
